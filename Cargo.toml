@@ -1,0 +1,19 @@
+[package]
+name = "fyers_auth_service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.52.0", features = ["full", "time"] }
+reqwest = { version = "0.13.2", features = ["json", "rustls"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+url = "2.5.8"
+dotenvy = "0.15.7"
+sha2 = "0.11.0"
+hex = "0.4.3"
+chrono = { version = "0.4.44", features = ["clock"] }
+redis = { version = "1.2.0", features = ["tokio-comp"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
