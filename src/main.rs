@@ -36,6 +36,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let mut con = redis_client.get_multiplexed_async_connection().await?;
 
     let _: () = con.set("access_token", access_token.clone()).await?;
+    let _: () = con.set("app_id", app_id.clone()).await?;
 
     Ok(())
 }
