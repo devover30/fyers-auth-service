@@ -1,27 +1,8 @@
 use std::{fmt, io};
 
 #[derive(Debug)]
-pub enum AppError {
-    DatabaseError,
-    NotFoundError,
-}
-
-pub enum DbError {
-    RowNotFound,
-    General,
-}
-
-impl fmt::Display for DbError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            DbError::RowNotFound => write!(f, "Row Not Found"),
-            DbError::General => write!(f, "Database Error"),
-        }
-    }
-}
-
-#[derive(Debug)]
 pub enum ApiError {
+    #[allow(dead_code)]
     AuthenticationFailed,
     General(String),
 }

@@ -1,28 +1,8 @@
 use crate::helpers::app_id_hash;
 use crate::{error::ApiError, models::ValidateAuthResp};
 use reqwest::Client;
-use serde_json::Value;
 use std::io::{self, Write};
 use url::Url;
-
-pub async fn fetch_user_profile(app_id: String, access_token: String) -> Result<String, ApiError> {
-    let auth_header = format!("{}:{}", app_id, access_token);
-    let client = Client::new();
-
-    let resp = client
-        .get("https://api-t1.fyers.in/api/v3/profile")
-        .header("Authorization", auth_header)
-        .send()
-        .await?;
-
-    let json: Value = resp.json().await.unwrap();
-
-    if json.get("s").unwrap() == "error" && json.get("code").unwrap() == -8 {
-        return Err(ApiError::AuthenticationFailed);
-    }
-
-    Ok(access_token)
-}
 
 pub async fn fetch_access_token(
     app_id: String,
